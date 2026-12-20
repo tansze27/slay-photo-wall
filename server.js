@@ -18,11 +18,14 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
+// 指定存放到 Slay Mas 2026 子资料夹
+const cloudinaryFolder = process.env.CLOUDINARY_FOLDER || 'slay-photo-wall/Slay Mas 2026';
+
 // 设置上传存储为 Cloudinary
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
-    folder: 'slay-photo-wall',
+    folder: cloudinaryFolder,
     allowed_formats: ['jpg', 'png', 'jpeg', 'gif', 'webp']
   }
 });
