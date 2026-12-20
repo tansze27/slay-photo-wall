@@ -5,94 +5,182 @@
 <link rel="apple-touch-icon" href="/SLAY LOGO.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SLAY - 照片墙</title>
+  <title>SLAY - 圣诞照片墙</title>
   <script src="/socket.io/socket.io.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    /* 背景改为米白色 */
-    body { 
-      background: #fdfbf7; 
-      color: #1d1d1f; 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-      padding: 20px; 
-      min-height: 100vh; 
-    }
-    
-    header { 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      max-width: 1200px; 
-      margin: 0 auto 30px; 
-      padding-bottom: 15px; 
-      border-bottom: 1px solid #e5e0d8; 
+
+    /* 圣诞暖米色背景 + 微雪光晕 */
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(128, 0, 32, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, #faf5ea 0%, #f1e7d5 100%);
+      color: #1d1d1f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .brand { 
-      font-size: 20px; 
-      font-weight: 800; 
-      color: #800020; 
-      text-decoration: none; 
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #800020;
+      text-decoration: none;
       letter-spacing: 1px;
     }
 
-    .back-btn { 
-      color: #555; 
-      text-decoration: none; 
-      font-size: 14px; 
-      border: 1px solid #dcd6cd; 
-      padding: 6px 16px; 
-      border-radius: 20px; 
-      background: #fff;
-      font-weight: 500;
+    .xmas-tag {
+      background: linear-gradient(135deg, #1b5e3a, #2c8252);
+      color: #fff9eb;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      letter-spacing: 0.6px;
+    }
+
+    .back-btn {
+      color: #1b5e3a;
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid rgba(27, 94, 58, 0.35);
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
       transition: all 0.2s;
     }
 
     .back-btn:hover {
       border-color: #800020;
       color: #800020;
+      background: #fff;
     }
 
-    .gallery-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); 
-      gap: 16px; 
-      max-width: 1200px; 
-      margin: 0 auto; 
+    /* 顶部圣诞彩灯串 */
+    .lights {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      max-width: 1200px;
+      margin: 0 auto 22px;
+      padding: 0 12px;
     }
-    
-    .card-item { 
-      position: relative; 
-      aspect-ratio: 1; 
-      border-radius: 16px; 
-      overflow: hidden; 
-      background: #fff; 
-      cursor: pointer; 
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      border: 1px solid #f0eae1;
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 0 0 999px 999px;
+      position: relative;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 2px;
+      width: 6px;
+      height: 6px;
+      background: #3a3a3c;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(3n+1) { background: #c41e3a; box-shadow: 0 4px 10px rgba(196, 30, 58, 0.55); animation-delay: 0s; }
+    .bulb:nth-child(3n+2) { background: #d4af37; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.65); animation-delay: 0.5s; }
+    .bulb:nth-child(3n)   { background: #1e7a48; box-shadow: 0 4px 10px rgba(30, 122, 72, 0.55); animation-delay: 1s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: translateY(0); }
+      to   { opacity: 1;    transform: translateY(2px); }
+    }
+
+    .gallery-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(128, 0, 32, 0.08);
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
       transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #800020 0%, #d4af37 50%, #1b5e3a 100%);
+      z-index: 2;
     }
 
     .card-item:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 26px rgba(128, 0, 32, 0.14);
     }
 
-    .card-item img { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
+    .card-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    
+
     /* 爱心点赞按钮 */
     .like-badge {
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 250, 242, 0.94);
       backdrop-filter: blur(4px);
-      color: #ff4757;
+      color: #c41e3a;
+      border: 1px solid rgba(212, 175, 55, 0.55);
       padding: 4px 10px;
       border-radius: 12px;
       font-size: 12px;
@@ -100,64 +188,84 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
       z-index: 2;
     }
 
     /* 弹窗部分 */
-    .modal { 
-      display: none; 
-      position: fixed; 
-      inset: 0; 
-      background: rgba(0, 0, 0, 0.85); 
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 12, 16, 0.88);
       backdrop-filter: blur(5px);
-      z-index: 1000; 
-      justify-content: center; 
-      align-items: center; 
-      padding: 20px; 
-      flex-direction: column; 
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      flex-direction: column;
     }
 
     .modal.active { display: flex; }
 
-    .modal-img { 
-      max-width: 90vw; 
-      max-height: 70vh; 
-      object-fit: contain; 
-      border-radius: 12px; 
+    .modal-img {
+      max-width: 90vw;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid rgba(212, 175, 55, 0.65);
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
 
-    .modal-actions { 
-      margin-top: 20px; 
-      display: flex; 
-      gap: 15px; 
-      align-items: center; 
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .btn-action { 
-      padding: 10px 20px; 
-      border-radius: 20px; 
-      border: none; 
-      font-weight: bold; 
-      cursor: pointer; 
-      font-size: 14px; 
+    .btn-action {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
       transition: transform 0.1s;
     }
 
     .btn-action:active { transform: scale(0.95); }
 
-    .btn-like { background: #ff4757; color: #fff; }
-    .btn-delete { background: rgba(255, 255, 255, 0.2); color: #ff6b6b; border: 1px solid rgba(255,255,255,0.3); }
-    .btn-close { background: #fff; color: #1d1d1f; }
+    .btn-like { background: #c41e3a; color: #fff8eb; border: 1px solid rgba(212, 175, 55, 0.55); }
+    .btn-delete { background: rgba(255, 255, 255, 0.18); color: #ffd6d6; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-close { background: #1b5e3a; color: #fff9eb; border: 1px solid rgba(212, 175, 55, 0.55); }
   </style>
 </head>
 <body>
 
+  <canvas id="snowCanvas"></canvas>
+
   <header>
-    <a href="/" class="brand">SLAY PHOTO WALL</a>
+    <div class="brand-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12,2 5,11 9,11 4,19 20,19 15,11 19,11" fill="#1b5e3a"/>
+        <rect x="10.5" y="19" width="3" height="3" fill="#6b3e26"/>
+        <circle cx="12" cy="2" r="1.8" fill="#d4af37"/>
+      </svg>
+      <a href="/" class="brand">SLAY PHOTO WALL</a>
+      <span class="xmas-tag">MERRY CHRISTMAS</span>
+    </div>
     <a href="/" class="back-btn">&larr; 返回上传</a>
   </header>
+
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
 
   <div class="gallery-grid" id="grid"></div>
 
@@ -172,6 +280,54 @@
   </div>
 
   <script>
+    // Canvas 轻量飘雪
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initFlakes() {
+      flakes = Array.from({ length: 34 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.4 + Math.random() * 2.5,
+        speedY: 0.55 + Math.random() * 1.0,
+        drift: -0.35 + Math.random() * 0.7,
+        alpha: 0.45 + Math.random() * 0.45
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+        f.y += f.speedY;
+        f.x += f.drift;
+        if (f.y > canvas.height + 10) {
+          f.y = -10;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 10) f.x = -10;
+        if (f.x < -10) f.x = canvas.width + 10;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    resizeCanvas();
+    initFlakes();
+    drawSnow();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initFlakes();
+    });
+
     const socket = io();
     const grid = document.getElementById('grid');
     const modal = document.getElementById('modal');
@@ -235,7 +391,7 @@
       });
 
       const data = await res.json();
-      if (data.success) { closeModal(); } 
+      if (data.success) { closeModal(); }
       else { alert(data.message || '密码错误！'); }
     });
 
