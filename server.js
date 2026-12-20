@@ -85,6 +85,7 @@ app.post('/upload', upload.single('photo'), (req, res) => {
       likes: 0,
       time: now,
       formattedTime: new Date(now).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      //formattedTime: new Date(now).toLocaleTimeString('en-MY', {timeZone: 'Asia/Kuala_Lumpur',hour: '2-digit',minute: '2-digit',hour12: false})
     };
 
     photos.unshift(photoData);

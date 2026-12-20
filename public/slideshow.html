@@ -2,20 +2,24 @@
 <html lang="zh-CN">
 <head>
 <link rel="icon" type="image/png" sizes="555x555" href="/SLAY LOGO.png">
-<link rel="apple-touch-icon" href="/SLAY LOGO.png">  <meta charset="UTF-8">
+<link rel="apple-touch-icon" href="/SLAY LOGO.png">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SLAY - Live Slideshow</title>
+  <title>SLAY - Merry Christmas Slideshow</title>
   <script src="/socket.io/socket.io.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    body { 
-      background: #080205; 
-      color: #fff; 
-      overflow: hidden; 
-      font-family: system-ui, -apple-system, sans-serif; 
-      height: 100vh; 
+
+    body {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(27, 94, 58, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(128, 0, 32, 0.42) 0%, transparent 48%),
+        linear-gradient(160deg, #120408 0%, #091810 55%, #120408 100%);
+      color: #fff;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100vh;
       width: 100vw;
       position: relative;
     }
@@ -26,6 +30,67 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 顶部圣诞彩灯串 */
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 18px;
+      z-index: 95;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 0 0 999px 999px;
+      position: relative;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 2.5px;
+      width: 6px;
+      height: 6px;
+      background: #2c2c2e;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(3n+1) { background: #e02442; box-shadow: 0 4px 14px rgba(224, 36, 66, 0.75); animation-delay: 0s; }
+    .bulb:nth-child(3n+2) { background: #f2c94c; box-shadow: 0 4px 14px rgba(242, 201, 76, 0.8); animation-delay: 0.5s; }
+    .bulb:nth-child(3n)   { background: #27ae60; box-shadow: 0 4px 14px rgba(39, 174, 96, 0.75); animation-delay: 1s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: translateY(0); }
+      to   { opacity: 1;    transform: translateY(2px); }
+    }
+
+    /* 圣诞横幅 */
+    .xmas-banner {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: rgba(20, 9, 13, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff6df;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
       pointer-events: none;
     }
 
@@ -40,13 +105,14 @@
       perspective: 1000px;
     }
 
-    /* 拍立得复古相框通用基类 */
+    /* 拍立得复古相框 + 圣诞金边 */
     .polaroid-frame {
       position: absolute;
-      background: #ffffff;
+      background: #fffdf8;
       padding: 14px 14px 68px 14px;
-      border-radius: 8px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      border-radius: 10px;
+      border: 2px solid rgba(212, 175, 55, 0.72);
+      box-shadow: 0 22px 56px rgba(0,0,0,0.82);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -54,6 +120,17 @@
       will-change: transform, opacity;
       max-width: 85vw;
       max-height: 85vh;
+    }
+
+    .polaroid-frame::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(90deg, #800020 0%, #d4af37 50%, #1b5e3a 100%);
     }
 
     .polaroid-img {
@@ -64,7 +141,6 @@
       display: block;
     }
 
-    /* 三个位置的布局：主屏（Center）、左侧（Prev）、右侧（Next） */
     .polaroid-frame.pos-center {
       transform: translateX(0) scale(1);
       opacity: 1;
@@ -92,7 +168,6 @@
       z-index: 1;
     }
 
-    /* 拍立得底栏区域 */
     .polaroid-footer {
       position: absolute;
       bottom: 12px;
@@ -105,15 +180,15 @@
       color: #1d1d1f;
     }
 
-    .polaroid-logo { 
-      font-size: 12px; 
-      letter-spacing: 1.5px; 
-      color: #800020; 
+    .polaroid-logo {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #1b5e3a;
       font-weight: 800;
-      white-space: nowrap; 
+      white-space: nowrap;
       flex-shrink: 0;
     }
-    
+
     .polaroid-comment {
       font-size: 15px;
       color: #111111;
@@ -125,11 +200,11 @@
       padding: 0 4px;
     }
 
-    .polaroid-time { 
-      font-size: 11px; 
-      color: #888; 
+    .polaroid-time {
+      font-size: 11px;
+      color: #800020;
       font-weight: 600;
-      white-space: nowrap; 
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
@@ -147,13 +222,13 @@
       white-space: nowrap;
       font-size: 26px;
       font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(128, 0, 32, 0.9), 0 0 20px rgba(255, 71, 87, 0.6);
-      background: rgba(128, 0, 32, 0.88);
+      color: #fff9eb;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      background: linear-gradient(135deg, rgba(128, 0, 32, 0.92), rgba(27, 94, 58, 0.92));
       backdrop-filter: blur(8px);
       padding: 8px 22px;
       border-radius: 30px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.65);
       box-shadow: 0 8px 25px rgba(0,0,0,0.6);
       animation: flyLeft 8s linear forwards;
     }
@@ -168,7 +243,7 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 253, 248, 0.96);
       backdrop-filter: blur(10px);
       padding: 12px;
       border-radius: 16px;
@@ -177,8 +252,8 @@
       align-items: center;
       gap: 8px;
       z-index: 100;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      border: 2px solid rgba(212, 175, 55, 0.75);
     }
 
     .qr-corner-card img {
@@ -197,23 +272,34 @@
 
     .controls {
       position: absolute;
-      top: 20px;
+      top: 24px;
       left: 20px;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       padding: 8px 16px;
       border-radius: 20px;
       z-index: 100;
       font-size: 13px;
-      opacity: 0.2;
+      opacity: 0.25;
       transition: opacity 0.3s;
     }
     .controls:hover { opacity: 1; }
-    .controls select { background: #222; color: #fff; border: 1px solid #555; padding: 2px 6px; border-radius: 4px; }
+    .controls select { background: #1b2a22; color: #fff; border: 1px solid #d4af37; padding: 2px 6px; border-radius: 4px; }
   </style>
 </head>
 <body>
 
   <canvas id="bgCanvas"></canvas>
+
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="xmas-banner">MERRY CHRISTMAS · SLAY DANCE STUDIO</div>
 
   <div class="controls">
     ⏱️ 切换间隔:
@@ -226,7 +312,7 @@
 
   <div class="qr-corner-card">
     <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://slay-photo-wall.onrender.com" alt="Scan to Upload">
-    <span>扫码上传登屏 🔥</span>
+    <span>扫码上传登屏 🎄</span>
   </div>
 
   <div class="danmaku-container" id="danmakuContainer"></div>
@@ -236,7 +322,7 @@
     <div id="frameLeft" class="polaroid-frame pos-prev">
       <img id="imgLeft" class="polaroid-img" src="">
       <div class="polaroid-footer">
-        <span class="polaroid-logo">SLAY</span>
+        <span class="polaroid-logo">SLAY XMAS</span>
         <span id="commentLeft" class="polaroid-comment"></span>
         <span id="timeLeft" class="polaroid-time">--:--</span>
       </div>
@@ -245,7 +331,7 @@
     <div id="frameCenter" class="polaroid-frame pos-center">
       <img id="imgCenter" class="polaroid-img" src="">
       <div class="polaroid-footer">
-        <span class="polaroid-logo">SLAY</span>
+        <span class="polaroid-logo">SLAY XMAS</span>
         <span id="commentCenter" class="polaroid-comment"></span>
         <span id="timeCenter" class="polaroid-time">--:--</span>
       </div>
@@ -254,7 +340,7 @@
     <div id="frameRight" class="polaroid-frame pos-next">
       <img id="imgRight" class="polaroid-img" src="">
       <div class="polaroid-footer">
-        <span class="polaroid-logo">SLAY</span>
+        <span class="polaroid-logo">SLAY XMAS</span>
         <span id="commentRight" class="polaroid-comment"></span>
         <span id="timeRight" class="polaroid-time">--:--</span>
       </div>
@@ -262,7 +348,7 @@
   </div>
 
   <script>
-    // --- Canvas 背景粒子 ---
+    // --- Canvas 圣诞飘雪 + 金粉 ---
     const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -275,30 +361,34 @@
     resizeCanvas();
 
     class Particle {
-      constructor() { this.reset(); }
-      reset() {
+      constructor() { this.reset(true); }
+      reset(initial = false) {
         this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 3 + 1;
-        this.speedY = Math.random() * 0.8 + 0.2;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.5 + 0.2;
-        this.color = Math.random() > 0.5 ? 'rgba(128, 0, 32, ' : 'rgba(212, 175, 55, ';
+        this.y = initial ? Math.random() * canvas.height : -12;
+        this.isGold = Math.random() > 0.72;
+        this.size = this.isGold ? (Math.random() * 2.2 + 1) : (Math.random() * 3.6 + 1.4);
+        this.speedY = this.isGold ? (Math.random() * 0.45 + 0.15) : (Math.random() * 1.1 + 0.45);
+        this.speedX = (Math.random() - 0.5) * 0.75;
+        this.opacity = Math.random() * 0.55 + 0.3;
       }
       update() {
-        this.y -= this.speedY;
+        this.y += this.speedY;
         this.x += this.speedX;
-        if (this.y < 0) this.reset();
+        if (this.y > canvas.height + 15) this.reset(false);
+        if (this.x > canvas.width + 15) this.x = -15;
+        if (this.x < -15) this.x = canvas.width + 15;
       }
       draw() {
-        ctx.fillStyle = this.color + this.opacity + ')';
+        ctx.fillStyle = this.isGold
+          ? `rgba(242, 201, 76, ${this.opacity})`
+          : `rgba(255, 255, 255, ${this.opacity})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    for (let i = 0; i < 70; i++) particles.push(new Particle());
+    for (let i = 0; i < 95; i++) particles.push(new Particle());
 
     function animateBG() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -326,8 +416,8 @@
       if (!text) return;
       const el = document.createElement('div');
       el.className = 'danmaku-item';
-      el.innerText = `💬 ${text}`;
-      const topPos = Math.floor(Math.random() * 55) + 12; 
+      el.innerText = `🎄 ${text}`;
+      const topPos = Math.floor(Math.random() * 55) + 12;
       el.style.top = topPos + 'vh';
       danmakuContainer.appendChild(el);
       setTimeout(() => { el.remove(); }, 8000);
@@ -335,9 +425,14 @@
 
     function checkFireworks(comment) {
       if (!comment) return;
-      const keywords = ['生日快乐', 'slay', '周年', '快乐', '1st', '炸场'];
+      const keywords = ['圣诞', 'christmas', 'xmas', '快乐', 'slay', '炸场', '礼物', '节日'];
       if (keywords.some(kw => comment.toLowerCase().includes(kw))) {
-        confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+        confetti({
+          particleCount: 115,
+          spread: 78,
+          colors: ['#c41e3a', '#27ae60', '#f2c94c', '#ffffff'],
+          origin: { y: 0.6 }
+        });
       }
     }
 
@@ -349,9 +444,9 @@
       target.frame.style.visibility = 'visible';
       target.img.src = photoItem.url;
       target.time.innerText = photoItem.formattedTime || '';
-      
+
       if (photoItem.comment) {
-        target.comment.innerText = `💬 "${photoItem.comment}" ${photoItem.likes ? '❤️' + photoItem.likes : ''}`;
+        target.comment.innerText = `🎄 "${photoItem.comment}" ${photoItem.likes ? '❤️' + photoItem.likes : ''}`;
       } else {
         target.comment.innerText = photoItem.likes ? `❤️ ${photoItem.likes}` : '';
       }
@@ -361,19 +456,14 @@
       if (photos.length === 0) return;
 
       const total = photos.length;
-      
-      // 计算前一张 (Prev) 和 后一张 (Next) 的索引
       const prevIndex = (currentIndex - 1 + total) % total;
       const nextIndex = (currentIndex + 1) % total;
-
       const centerPhoto = photos[currentIndex];
 
-      // 给三个框装载数据（多于1张时才显示两侧卡片）
       fillFrameData(elements.center, centerPhoto);
       fillFrameData(elements.left, total > 1 ? photos[prevIndex] : null);
       fillFrameData(elements.right, total > 2 ? photos[nextIndex] : null);
 
-      // 触发主屏弹幕与烟花
       if (centerPhoto && centerPhoto.comment) {
         sendDanmaku(centerPhoto.comment);
       }
