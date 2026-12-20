@@ -238,36 +238,36 @@
       to { transform: translateX(-100%); }
     }
 
-    /* 右下角常驻 QR Code */
+    /* 右下角常驻 QR Code（放大版，方便投影扫码） */
     .qr-corner-card {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: rgba(255, 253, 248, 0.96);
+      background: rgba(255, 253, 248, 0.98);
       backdrop-filter: blur(10px);
-      padding: 12px;
-      border-radius: 16px;
+      padding: 16px;
+      border-radius: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       z-index: 100;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
-      border: 2px solid rgba(212, 175, 55, 0.75);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.68);
+      border: 2.5px solid rgba(212, 175, 55, 0.9);
     }
 
     .qr-corner-card img {
-      width: 100px;
-      height: 100px;
-      border-radius: 8px;
+      width: 168px;
+      height: 168px;
+      border-radius: 10px;
       display: block;
     }
 
     .qr-corner-card span {
-      font-size: 11px;
+      font-size: 14px;
       color: #800020;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
     }
 
     .controls {
@@ -311,7 +311,7 @@
   </div>
 
   <div class="qr-corner-card">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://slay-photo-wall.onrender.com" alt="Scan to Upload">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://slay-photo-wall.onrender.com" alt="Scan to Upload">
     <span>扫码上传登屏 🎄</span>
   </div>
 
