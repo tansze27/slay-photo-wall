@@ -118,8 +118,8 @@
       align-items: center;
       transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
       will-change: transform, opacity;
-      max-width: 85vw;
-      max-height: 85vh;
+      max-width: 72vw;
+      max-height: 82vh;
     }
 
     .polaroid-frame::before {
@@ -134,30 +134,30 @@
     }
 
     .polaroid-img {
-      max-width: 80vw;
-      max-height: 60vh;
+      max-width: 68vw;
+      max-height: 58vh;
       object-fit: contain;
       border-radius: 4px;
       display: block;
     }
 
     .polaroid-frame.pos-center {
-      transform: translateX(0) scale(1);
+      transform: translateX(-4vw) scale(1);
       opacity: 1;
       z-index: 10;
       filter: brightness(1);
     }
 
     .polaroid-frame.pos-prev {
-      transform: translateX(-38vw) scale(0.68) rotateY(8deg);
-      opacity: 0.55;
+      transform: translateX(-40vw) scale(0.65) rotateY(8deg);
+      opacity: 0.5;
       z-index: 5;
       filter: brightness(0.7);
     }
 
     .polaroid-frame.pos-next {
-      transform: translateX(38vw) scale(0.68) rotateY(-8deg);
-      opacity: 0.55;
+      transform: translateX(34vw) scale(0.65) rotateY(-8deg);
+      opacity: 0.5;
       z-index: 5;
       filter: brightness(0.7);
     }
@@ -238,53 +238,88 @@
       to { transform: translateX(-100%); }
     }
 
-    /* 右下角常驻 QR Code（放大版，方便投影扫码） */
+    /* 右下角常驻 QR Code（高挂螢幕也容易對焦） */
     .qr-corner-card {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: rgba(255, 253, 248, 0.98);
-      backdrop-filter: blur(10px);
-      padding: 16px;
-      border-radius: 20px;
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
       z-index: 100;
-      box-shadow: 0 14px 38px rgba(0,0,0,0.68);
-      border: 2.5px solid rgba(212, 175, 55, 0.9);
+      box-shadow: 0 16px 42px rgba(0,0,0,0.75);
+      border: 3px solid #f2c94c;
+      transition: all 0.35s ease;
     }
 
     .qr-corner-card img {
-      width: 168px;
-      height: 168px;
+      width: 210px;
+      height: 210px;
       border-radius: 10px;
       display: block;
     }
 
-    .qr-corner-card span {
-      font-size: 14px;
+    .qr-corner-card .qr-title {
+      font-size: 16px;
       color: #800020;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
+    }
+
+    .qr-corner-card .qr-url {
+      font-size: 12px;
+      color: #1b5e3a;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* 全屏扫码模式（高挂螢幕扫完再切回轮播） */
+    body.qr-spotlight .slide-stage {
+      opacity: 0.14;
+      filter: blur(4px);
+      transition: all 0.35s ease;
+    }
+
+    body.qr-spotlight .qr-corner-card {
+      bottom: 50%;
+      right: 50%;
+      transform: translate(50%, 50%) scale(1.22);
+      padding: 26px;
+      border-width: 4px;
     }
 
     .controls {
       position: absolute;
       top: 24px;
       left: 20px;
-      background: rgba(0,0,0,0.65);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,0,0,0.68);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 8px 14px;
       border-radius: 20px;
-      z-index: 100;
+      z-index: 120;
       font-size: 13px;
-      opacity: 0.25;
+      opacity: 0.35;
       transition: opacity 0.3s;
     }
     .controls:hover { opacity: 1; }
     .controls select { background: #1b2a22; color: #fff; border: 1px solid #d4af37; padding: 2px 6px; border-radius: 4px; }
+    .qr-toggle-btn {
+      background: linear-gradient(135deg, #f2c94c, #c89d3c);
+      color: #1e060d;
+      border: none;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -308,11 +343,13 @@
       <option value="5000" selected>5 秒</option>
       <option value="8000">8 秒</option>
     </select>
+    <button type="button" class="qr-toggle-btn" id="qrToggleBtn" onclick="toggleQrSpotlight()">📱 放大 QR</button>
   </div>
 
-  <div class="qr-corner-card">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://slay-photo-wall.onrender.com" alt="Scan to Upload">
-    <span>扫码上传登屏 🎄</span>
+  <div class="qr-corner-card" id="qrCard" onclick="toggleQrSpotlight()" title="点击切换放大扫码">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&ecc=H&data=https://slay-photo-wall.onrender.com" alt="Scan to Upload">
+    <span class="qr-title">扫码上传登屏 🎄</span>
+    <span class="qr-url">slay-photo-wall.onrender.com</span>
   </div>
 
   <div class="danmaku-container" id="danmakuContainer"></div>
@@ -348,6 +385,19 @@
   </div>
 
   <script>
+    function toggleQrSpotlight(forceState) {
+      const active = typeof forceState === 'boolean'
+        ? forceState
+        : !document.body.classList.contains('qr-spotlight');
+      document.body.classList.toggle('qr-spotlight', active);
+      const btn = document.getElementById('qrToggleBtn');
+      if (btn) btn.innerText = active ? '🎬 回到轮播' : '📱 放大 QR';
+    }
+
+    if (new URLSearchParams(window.location.search).get('qr') === '1') {
+      toggleQrSpotlight(true);
+    }
+
     // --- Canvas 圣诞飘雪 + 金粉 ---
     const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
