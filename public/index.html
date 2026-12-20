@@ -15,62 +15,22 @@
     }
 
     body {
-      background-color: #f7f3eb;
+      background-color: #f6f1e7;
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(128, 0, 32, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 50% 0%, rgba(27, 94, 58, 0.08) 0%, transparent 40%);
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(128, 0, 32, 0.10) 0%, transparent 45%);
       color: #1d1d1f;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* 轻微飘雪层 */
-    .snow-layer {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -20px;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 0 6px rgba(128, 0, 32, 0.15);
-      animation: snowfall linear infinite;
-    }
-
-    @keyframes snowfall {
-      0% {
-        transform: translateY(-20px) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.9;
-      }
-      85% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateY(105vh) translateX(28px) rotate(360deg);
-        opacity: 0;
-      }
     }
 
     header {
-      position: relative;
-      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      background: #ffffff;
       border-bottom: 1px solid rgba(128, 0, 32, 0.12);
     }
 
@@ -88,60 +48,35 @@
       font-weight: 600;
     }
 
-    .nav-links a:hover {
-      color: #800020;
-    }
-
     .container {
-      position: relative;
-      z-index: 2;
       flex: 1;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 42px 16px 24px 16px;
+      padding: 40px 16px 24px 16px;
     }
 
     .card {
-      position: relative;
-      background: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+      background: #ffffff;
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 28px;
-      padding: 24px 20px 22px 20px;
+      padding: 22px 20px;
       width: 100%;
       max-width: 440px;
       text-align: center;
-      box-shadow: 0 14px 42px rgba(128, 0, 32, 0.08);
-    }
-
-    .card::before {
-      content: '🎄';
-      position: absolute;
-      top: -16px;
-      left: -10px;
-      font-size: 28px;
-      transform: rotate(-14deg);
-    }
-
-    .card::after {
-      content: '✨';
-      position: absolute;
-      top: -12px;
-      right: -8px;
-      font-size: 22px;
+      box-shadow: 0 12px 36px rgba(128, 0, 32, 0.08);
     }
 
     .badge {
       display: inline-block;
-      background: linear-gradient(135deg, #1b5e3a, #287a4e);
+      background: #1b5e3a;
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 15px;
+      padding: 5px 14px;
       border-radius: 20px;
       letter-spacing: 1px;
       margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(27, 94, 58, 0.22);
     }
 
     .welcome-title {
@@ -162,11 +97,10 @@
     .desc {
       font-size: 13px;
       color: #5c5c63;
-      line-height: 1.5;
+      line-height: 1.45;
       margin-bottom: 14px;
     }
 
-    /* 相机上传区域 */
     .upload-zone {
       cursor: pointer;
       margin-bottom: 14px;
@@ -186,7 +120,7 @@
     }
 
     .upload-icon {
-      font-size: 36px;
+      font-size: 34px;
       margin-bottom: 4px;
     }
 
@@ -230,7 +164,6 @@
       font-weight: 700;
       cursor: pointer;
       transition: filter 0.2s, transform 0.1s;
-      box-shadow: 0 6px 18px rgba(128, 0, 32, 0.22);
     }
 
     .btn-submit:hover {
@@ -251,10 +184,8 @@
 </head>
 <body>
 
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-
   <header>
-    <div class="brand-title">SLAY DANCE STUDIO 🎄</div>
+    <div class="brand-title">SLAY DANCE STUDIO</div>
     <nav class="nav-links">
       <a href="/gallery.html">进入照片墙 &rarr;</a>
     </nav>
@@ -264,4 +195,74 @@
     <div class="card">
       <div class="badge">MERRY CHRISTMAS</div>
       <h1 class="welcome-title">SLAY DANCE STUDIO</h1>
-      <p class="subtitle">圣诞限定互动
+      <p class="subtitle">圣诞限定互动</p>
+
+      <p class="desc">
+        把你的圣诞舞姿、炸场瞬间、合照上传大屏<br>
+        一起 SLAY THE HOLIDAYS
+      </p>
+
+      <form id="uploadForm">
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept="image/*" style="display: none;">
+          <div class="upload-icon">+</div>
+          <p id="uploadText" class="upload-hint">点击选择或拍摄圣诞照片</p>
+        </div>
+
+        <div class="comment-container">
+          <input type="text" id="commentInput" class="comment-input" placeholder="写一句圣诞弹幕/祝福（选填）...">
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">发布到大屏</button>
+      </form>
+      <div id="statusMessage" class="status-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const fileInput = document.getElementById('fileInput');
+    const commentInput = document.getElementById('commentInput');
+    const uploadText = document.getElementById('uploadText');
+    const statusMessage = document.getElementById('statusMessage');
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        uploadText.innerText = `已选择: ${fileInput.files[0].name}`;
+        uploadText.style.color = '#800020';
+        uploadText.style.fontWeight = 'bold';
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!fileInput.files.length) {
+        statusMessage.innerText = '请先选择一张照片！';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('photo', fileInput.files[0]);
+      formData.append('comment', commentInput.value.trim());
+
+      statusMessage.innerText = '上传中...';
+
+      try {
+        const response = await fetch('/upload', { method: 'POST', body: formData });
+        const result = await response.json();
+        if (result.success) {
+          statusMessage.innerText = '上传成功！即刻登上圣诞大屏！';
+          form.reset();
+          uploadText.innerText = '点击选择或拍摄圣诞照片';
+          uploadText.style.color = '#7a7a82';
+          uploadText.style.fontWeight = '500';
+        } else {
+          statusMessage.innerText = '上传失败，请重试';
+        }
+      } catch (err) {
+        statusMessage.innerText = '网络连接错误';
+      }
+    });
+  </script>
+</body>
+</html>
