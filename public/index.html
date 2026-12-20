@@ -20,8 +20,8 @@
       flex-direction: column;
       color: #fff8eb;
       background:
-        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.22) 0%, transparent 40%),
-        radial-gradient(circle at 85% 88%, rgba(27, 94, 58, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(27, 94, 58, 0.42) 0%, transparent 46%),
         linear-gradient(160deg, #2b0510 0%, #14050a 52%, #0a1912 100%);
       position: relative;
       overflow-x: hidden;
@@ -38,14 +38,14 @@
 
     header {
       position: relative;
-      z-index: 4;
+      z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
-      background: rgba(18, 4, 9, 0.72);
+      padding: 13px 18px;
+      background: rgba(18, 4, 9, 0.78);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.32);
     }
 
     .brand-title {
@@ -71,6 +71,46 @@
       background: rgba(212, 175, 55, 0.18);
     }
 
+    /* 頂部吊掛聖誕彩燈串 */
+    .garland {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 14px;
+      margin-top: -1px;
+      pointer-events: none;
+    }
+
+    .lamp {
+      width: 11px;
+      height: 16px;
+      border-radius: 0 0 999px 999px;
+      position: relative;
+      animation: twinkle 1.7s ease-in-out infinite alternate;
+    }
+
+    .lamp::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 2.5px;
+      width: 6px;
+      height: 6px;
+      background: #3a2a1d;
+      border-radius: 2px;
+    }
+
+    .lamp:nth-child(4n+1) { background: #e62e4d; box-shadow: 0 4px 14px rgba(230, 46, 77, 0.8); animation-delay: 0s; }
+    .lamp:nth-child(4n+2) { background: #f3d58d; box-shadow: 0 4px 14px rgba(243, 213, 141, 0.85); animation-delay: 0.4s; }
+    .lamp:nth-child(4n+3) { background: #2ecc71; box-shadow: 0 4px 14px rgba(46, 204, 113, 0.78); animation-delay: 0.8s; }
+    .lamp:nth-child(4n)   { background: #fff8eb; box-shadow: 0 4px 14px rgba(255, 248, 235, 0.8); animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.4; transform: translateY(0); }
+      to   { opacity: 1;   transform: translateY(3px); }
+    }
+
     .stage {
       position: relative;
       z-index: 3;
@@ -78,39 +118,51 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 28px 16px 36px;
+      padding: 26px 16px 38px;
     }
 
-    /* 絲絨酒紅票券式卡片，不再是白底圓角盒 */
+    /* 絲絨酒紅卡片 + 聖誕四角裝飾 */
     .card {
       position: relative;
       width: 100%;
       max-width: 430px;
-      padding: 34px 22px 24px;
+      padding: 36px 22px 24px;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(64, 9, 24, 0.92) 0%, rgba(30, 6, 14, 0.95) 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      background: linear-gradient(180deg, rgba(64, 9, 24, 0.94) 0%, rgba(30, 6, 14, 0.96) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.55),
-        inset 0 0 0 1px rgba(255, 248, 235, 0.08);
+        0 24px 60px rgba(0, 0, 0, 0.58),
+        inset 0 0 0 1px rgba(255, 248, 235, 0.1);
       text-align: center;
+      overflow: visible;
     }
 
-    /* 頂部金色緞帶徽章 */
+    .decor-corner {
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .decor-tl { top: -18px; left: -14px; width: 118px; height: 118px; }
+    .decor-tr { top: -16px; right: -12px; width: 106px; height: 106px; transform: scaleX(-1); }
+    .decor-bl { bottom: -18px; left: -12px; width: 100px; height: 100px; transform: scaleY(-1); }
+    .decor-br { bottom: -18px; right: -14px; width: 112px; height: 112px; transform: scale(-1, -1); }
+
     .ribbon-badge {
       position: absolute;
-      top: -14px;
+      top: -15px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 6px 18px;
+      padding: 6px 20px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #e5c168 0%, #b88b2a 100%);
+      background: linear-gradient(135deg, #f3d58d 0%, #c89d3c 100%);
       color: #24040d;
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 1.8px;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      z-index: 7;
     }
 
     .eyebrow {
@@ -139,20 +191,20 @@
 
     .desc {
       font-size: 12.5px;
-      color: rgba(255, 248, 235, 0.78);
+      color: rgba(255, 248, 235, 0.8);
       line-height: 1.55;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    /* 分割線：像節日邀請卡 */
     .divider {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 16px;
-      color: rgba(243, 213, 141, 0.7);
+      color: #f3d58d;
       font-size: 11px;
       letter-spacing: 2px;
+      font-weight: 700;
     }
 
     .divider::before,
@@ -160,7 +212,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
     }
 
     .upload-zone {
@@ -168,8 +220,15 @@
       margin-bottom: 14px;
       padding: 18px 14px;
       border-radius: 18px;
-      border: 1.5px dashed rgba(243, 213, 141, 0.55);
-      background: rgba(255, 248, 235, 0.05);
+      border: 1.5px dashed rgba(243, 213, 141, 0.65);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 248, 235, 0.03),
+          rgba(255, 248, 235, 0.03) 10px,
+          rgba(27, 94, 58, 0.12) 10px,
+          rgba(27, 94, 58, 0.12) 20px
+        );
       transition: all 0.22s ease;
       display: flex;
       flex-direction: column;
@@ -179,12 +238,12 @@
 
     .upload-zone:hover {
       border-color: #79d2a6;
-      background: rgba(27, 94, 58, 0.24);
+      background: rgba(27, 94, 58, 0.26);
     }
 
     .upload-hint {
       font-size: 12.5px;
-      color: rgba(255, 248, 235, 0.85);
+      color: rgba(255, 248, 235, 0.88);
       font-weight: 600;
     }
 
@@ -196,8 +255,8 @@
       width: 100%;
       padding: 13px 18px;
       border-radius: 16px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background: rgba(12, 3, 7, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(12, 3, 7, 0.58);
       color: #fff8eb;
       font-size: 13px;
       text-align: center;
@@ -206,31 +265,31 @@
     }
 
     .comment-input::placeholder {
-      color: rgba(255, 248, 235, 0.45);
+      color: rgba(255, 248, 235, 0.48);
     }
 
     .comment-input:focus {
       border-color: #f3d58d;
-      box-shadow: 0 0 0 3px rgba(243, 213, 141, 0.16);
+      box-shadow: 0 0 0 3px rgba(243, 213, 141, 0.18);
     }
 
     .btn-submit {
       width: 100%;
       padding: 14px 18px;
       border-radius: 16px;
-      border: none;
+      border: 1px solid rgba(255, 248, 235, 0.35);
       cursor: pointer;
       font-size: 15px;
       font-weight: 800;
       letter-spacing: 1px;
       color: #162b20;
       background: linear-gradient(135deg, #f3d58d 0%, #c89d3c 48%, #79d2a6 100%);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
       transition: transform 0.12s ease, filter 0.2s ease;
     }
 
     .btn-submit:hover {
-      filter: brightness(1.05);
+      filter: brightness(1.06);
     }
 
     .btn-submit:active {
@@ -257,9 +316,62 @@
     </nav>
   </header>
 
+  <div class="garland" aria-hidden="true">
+    <span class="lamp"></span><span class="lamp"></span><span class="lamp"></span>
+    <span class="lamp"></span><span class="lamp"></span><span class="lamp"></span>
+    <span class="lamp"></span><span class="lamp"></span><span class="lamp"></span>
+    <span class="lamp"></span><span class="lamp"></span><span class="lamp"></span>
+  </div>
+
   <main class="stage">
     <section class="card">
       <div class="ribbon-badge">XMAS NIGHT EDITION</div>
+
+      <!-- 左上：松針 + 彩球 + 冬青果 -->
+      <svg class="decor-corner decor-tl" viewBox="0 0 130 130" aria-hidden="true">
+        <path d="M12,18 Q54,14 106,46" stroke="#2ecc71" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M16,14 Q22,64 54,104" stroke="#1b7a46" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M26,20 L40,6 L48,24 Z" fill="#2ecc71"/>
+        <path d="M52,22 L68,10 L74,30 Z" fill="#1e8449"/>
+        <path d="M76,30 L94,22 L92,40 Z" fill="#2ecc71"/>
+        <path d="M20,40 L6,54 L26,60 Z" fill="#2ecc71"/>
+        <path d="M26,64 L14,82 L34,84 Z" fill="#1e8449"/>
+        <circle cx="28" cy="26" r="6.5" fill="#e62e4d"/>
+        <circle cx="40" cy="34" r="5.5" fill="#e62e4d"/>
+        <circle cx="34" cy="22" r="5" fill="#f3d58d"/>
+        <line x1="72" y1="50" x2="72" y2="66" stroke="#f3d58d" stroke-width="2"/>
+        <circle cx="72" cy="76" r="11" fill="#c41e3a" stroke="#f3d58d" stroke-width="1.5"/>
+        <circle cx="68" cy="72" r="3" fill="rgba(255,255,255,0.5)"/>
+      </svg>
+
+      <!-- 右上：星星 + 彩球 -->
+      <svg class="decor-corner decor-tr" viewBox="0 0 130 130" aria-hidden="true">
+        <path d="M12,18 Q54,14 102,42" stroke="#2ecc71" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M30,20 L44,8 L52,26 Z" fill="#2ecc71"/>
+        <path d="M58,24 L74,14 L78,32 Z" fill="#1e8449"/>
+        <circle cx="26" cy="26" r="6" fill="#e62e4d"/>
+        <circle cx="38" cy="32" r="5" fill="#f3d58d"/>
+        <polygon points="96,16 101,27 113,28 104,36 107,48 96,41 85,48 88,36 79,28 91,27" fill="#f3d58d"/>
+      </svg>
+
+      <!-- 左下：禮物盒與松枝 -->
+      <svg class="decor-corner decor-bl" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M12,18 Q50,18 92,40" stroke="#2ecc71" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="26" r="6" fill="#e62e4d"/>
+        <circle cx="36" cy="32" r="5" fill="#f3d58d"/>
+        <rect x="48" y="48" width="24" height="22" rx="3" fill="#c41e3a" stroke="#f3d58d" stroke-width="1.5"/>
+        <line x1="60" y1="48" x2="60" y2="70" stroke="#f3d58d" stroke-width="2.5"/>
+      </svg>
+
+      <!-- 右下：聖誕樹與彩球 -->
+      <svg class="decor-corner decor-br" viewBox="0 0 130 130" aria-hidden="true">
+        <path d="M12,18 Q54,14 102,42" stroke="#2ecc71" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <polygon points="78,46 60,76 70,76 54,100 102,100 86,76 96,76" fill="#1e8449" stroke="#f3d58d" stroke-width="1.5"/>
+        <circle cx="78" cy="64" r="3" fill="#f3d58d"/>
+        <circle cx="70" cy="86" r="3" fill="#e62e4d"/>
+        <circle cx="86" cy="88" r="3" fill="#f3d58d"/>
+      </svg>
+
       <div class="eyebrow">Holiday Showcase</div>
       <h1 class="welcome-title">SLAY DANCE STUDIO</h1>
       <p class="subtitle">圣诞限定互动 · 现场投屏</p>
@@ -273,11 +385,11 @@
       <form id="uploadForm">
         <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
           <input type="file" id="fileInput" accept="image/*" style="display: none;">
-          <svg width="42" height="36" viewBox="0 0 64 54" aria-hidden="true">
+          <svg width="44" height="38" viewBox="0 0 64 54" aria-hidden="true">
             <rect x="8" y="18" width="48" height="31" rx="9" fill="#f3d58d"/>
             <circle cx="32" cy="34" r="10" fill="#2b0510"/>
             <circle cx="32" cy="34" r="5" fill="#79d2a6"/>
-            <path d="M16,18 Q28,2 49,11 L43,19 Z" fill="#c41e3a"/>
+            <path d="M16,18 Q28,2 49,11 L43,19 Z" fill="#e62e4d"/>
             <circle cx="51" cy="12" r="4.5" fill="#fff8eb"/>
           </svg>
           <p id="uploadText" class="upload-hint">点击选择或拍摄圣诞照片</p>
@@ -304,34 +416,53 @@
     }
 
     function initFlakes() {
-      flakes = Array.from({ length: 46 }, () => ({
+      flakes = Array.from({ length: 58 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 1.2 + Math.random() * 2.5,
-        speedY: 0.5 + Math.random() * 1.1,
-        drift: -0.35 + Math.random() * 0.7,
-        gold: Math.random() > 0.75,
-        alpha: 0.25 + Math.random() * 0.55
+        r: 1.2 + Math.random() * 2.8,
+        speedY: 0.5 + Math.random() * 1.15,
+        drift: -0.4 + Math.random() * 0.8,
+        kind: Math.random() > 0.82 ? 'star' : (Math.random() > 0.55 ? 'gold' : 'snow'),
+        alpha: 0.3 + Math.random() * 0.65
       }));
+    }
+
+    function drawStar(x, y, r, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -r * 2.4);
+      }
+      ctx.strokeStyle = `rgba(243, 213, 141, ${alpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
     }
 
     function drawSnow() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const f of flakes) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = f.gold
-          ? `rgba(243, 213, 141, ${f.alpha})`
-          : `rgba(255, 248, 235, ${f.alpha})`;
-        ctx.fill();
+        if (f.kind === 'star') {
+          drawStar(f.x, f.y, f.r * 0.9, f.alpha);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.kind === 'gold'
+            ? `rgba(243, 213, 141, ${f.alpha})`
+            : `rgba(255, 248, 235, ${f.alpha})`;
+          ctx.fill();
+        }
         f.y += f.speedY;
         f.x += f.drift;
-        if (f.y > canvas.height + 10) {
-          f.y = -10;
+        if (f.y > canvas.height + 14) {
+          f.y = -14;
           f.x = Math.random() * canvas.width;
         }
-        if (f.x > canvas.width + 10) f.x = -10;
-        if (f.x < -10) f.x = canvas.width + 10;
+        if (f.x > canvas.width + 14) f.x = -14;
+        if (f.x < -14) f.x = canvas.width + 14;
       }
       requestAnimationFrame(drawSnow);
     }
@@ -378,7 +509,7 @@
           statusMessage.innerText = '上传成功！即刻登上圣诞大屏！';
           form.reset();
           uploadText.innerText = '点击选择或拍摄圣诞照片';
-          uploadText.style.color = 'rgba(255, 248, 235, 0.85)';
+          uploadText.style.color = 'rgba(255, 248, 235, 0.88)';
           uploadText.style.fontWeight = '600';
         } else {
           statusMessage.innerText = '上传失败，请重试';
